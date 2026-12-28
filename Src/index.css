@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-hud: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --font-body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --color-amber: #ffb454;
+  --color-beacon: #7fe6ff;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-toast: toast 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-banner: banner 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pulse-fast: pulse-fast 0.5s ease-in-out infinite alternate;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes toast {
+    0% {
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+    }
+    12% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    75% {
+      opacity: 1;
+      transform: translateY(-6px);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-18px);
+    }
+  }
+  @keyframes banner {
+    0% {
+      opacity: 0;
+      transform: translateY(16px);
+      letter-spacing: 0.04em;
+    }
+    14% {
+      opacity: 1;
+      transform: translateY(0);
+      letter-spacing: 0;
+    }
+    82% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes pulse-fast {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.6;
+    }
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #05070c;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.pad {
+  transition:
+    background-color 90ms ease,
+    transform 90ms ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pad[data-on="1"] {
+  background-color: rgba(255, 255, 255, 0.34);
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-toast,
+  .animate-banner,
+  .animate-pulse-fast {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
