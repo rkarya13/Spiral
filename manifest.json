@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "description": "Blue Hour: a ray-traced courier run through a rain-soaked city. Chase light beacons, dodge traffic, beat the clock.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "rkarya13.github",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "rkarya13.github",
+  "start_url": "/",
+  "theme_color": "#05070c"
+}
